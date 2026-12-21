@@ -55,6 +55,23 @@ metadata:
 
 # ClawARR Suite
 
+## Triage first with MCParr, then act with ClawARR
+
+Read-only diagnosis runs through the MCParr MCP server (`mcp__mcparr__*`):
+`stack_health`, `stack_find`, `sonarr_status|queue|history|missing|calendar|item`,
+`radarr_status|queue|history|missing|calendar|item`. Those tools cannot change anything
+in an app — use them to answer "what's wrong" and "why isn't this in Plex yet" first.
+
+Anything that WRITES goes through the scripts in this skill: `manage.sh` (add/remove/rename/
+refresh), `requests.sh` (approve/deny), `downloads.sh` (pause/resume), `indexers.sh`
+(test/search/sync/add-app), `subtitles.sh` (search), `maintainerr.sh` (run rules/exclude),
+`recyclarr.sh` (sync/diff), `kometa.sh` (run), `unpackerr.sh` (restart), and the tracker
+scripts (Trakt/Simkl/Letterboxd).
+
+MCParr config lives at `~/.config/mcparr/config.yaml`; its credential references point into
+`~/.hermes/.env`. Start the web UI with `mcparr` on http://localhost:9797 (admin password in
+`~/.hermes/.env` as `MCPARR_ADMIN_PASSWORD`); the MCP tools run over stdio and need no daemon.
+
 Unified deep-integration control for self-hosted media automation stacks. This skill provides comprehensive agent-executable operations across the entire *arr ecosystem with rich analytics, dashboard generation, and advanced library exploration.
 
 ## Prerequisites & Runtime Scope
