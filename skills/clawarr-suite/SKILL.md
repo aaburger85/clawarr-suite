@@ -68,9 +68,9 @@ refresh), `requests.sh` (approve/deny), `downloads.sh` (pause/resume), `indexers
 `recyclarr.sh` (sync/diff), `kometa.sh` (run), `unpackerr.sh` (restart), and the tracker
 scripts (Trakt/Simkl/Letterboxd).
 
-MCParr config lives at `~/.config/mcparr/config.yaml`; its credential references point into
-`~/.hermes/.env`. Start the web UI with `mcparr` on http://localhost:9797 (admin password in
-`~/.hermes/.env` as `MCPARR_ADMIN_PASSWORD`); the MCP tools run over stdio and need no daemon.
+MCParr config lives at `~/.config/mcparr/config.yaml`; its credential references resolve from
+environment variables (`SONARR_KEY`, `RADARR_KEY`). The web UI runs with `mcparr` on
+http://localhost:9797; the MCP tools run over stdio and need no daemon.
 
 Unified deep-integration control for self-hosted media automation stacks. This skill provides comprehensive agent-executable operations across the entire *arr ecosystem with rich analytics, dashboard generation, and advanced library exploration.
 
