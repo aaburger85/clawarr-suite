@@ -356,7 +356,8 @@ sudo systemctl enable --now sonarr
 
 **Lidarr:**
 ```bash
-curl -s https://lidarr.audio/install.sh | sudo bash
+curl -s https://lidarr.audio/install.sh -o /tmp/lidarr-install.sh
+sudo bash /tmp/lidarr-install.sh
 sudo systemctl enable --now lidarr
 ```
 
